@@ -24,7 +24,9 @@ public class User {
 
 ```java
 ...
-User u = news User();
+import org.zapto.maniak.aorm.table.*;
+...
+User u = new User();
 ...
 TableHelper h = new TableHelper(this);
 long id = h.insert(u);
