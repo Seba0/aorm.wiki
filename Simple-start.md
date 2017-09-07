@@ -1,0 +1,34 @@
+## 1.  Create tables
+```java
+...
+import org.zapto.maniak.aorm.annotation.*;
+import org.zapto.maniak.aorm.table.*;
+
+@Table
+public class User {
+	
+	@RowId
+	private long id;
+	
+	@Column(nullable = false, unique = true)
+	private String login;
+	
+	@Column(nullable = false)
+	private byte[] passwordHash;
+	
+	@Column(nullable = false, unique = true, collate = Collate.NOCASE)
+	private String name;
+...
+```
+## 2. Use
+
+```java
+...
+User u = news User();
+...
+TableHelper h = new TableHelper(this);
+long id = h.insert(u);
+...
+Iterator<User> i = h.query(User.class, null);
+...
+```
