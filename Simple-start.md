@@ -1,11 +1,13 @@
 ## 1.  Create tables
 ```java
 ...
+
+import java.io.Serializable;
 import org.zapto.maniak.aorm.annotation.*;
 import org.zapto.maniak.aorm.table.*;
 
 @Table
-public class User {
+public class User implements Serializable {
 	
 	@RowId
 	private long id;
